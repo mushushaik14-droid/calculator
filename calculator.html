@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+
+  <!-- External CSS file -->
+  <link rel="stylesheet" href="../css/calculator.css">
+
+  <!-- External JavaScript file -->
+  <script src="../js/calculator.js" defer></script>
+</head>
+<body>
+
+  <!-- Main header section -->
+  <header class="calculator-header">
+
+    <!-- First row: logo and title -->
+    <div class="header-row header-row-top">
+      <div class="brand-container">
+        <span class="calculator-logo" aria-hidden="true">🧮</span>
+        <h1 class="calculator-title">Calculator</h1>
+      </div>
+    </div>
+
+    <!-- Second row: action items -->
+    <nav class="header-row header-row-bottom" aria-label="Calculator actions">
+      <div class="action-list">
+        <a href="#" class="action-item delete-action" id="delete-action">
+          <span class="action-icon" aria-hidden="true">🗑️</span>
+          <span class="action-text">Delete</span>
+        </a>
+
+        <a href="#" class="action-item history-action" id="history-action">
+          <span class="action-icon" aria-hidden="true">🕘</span>
+          <span class="action-text">History</span>
+        </a>
+
+        <a href="#" class="action-item settings-action" id="settings-action">
+          <span class="action-icon" aria-hidden="true">⚙️</span>
+          <span class="action-text">Settings</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content section -->
+  <main class="calculator-main" id="main-content">
+
+    <!-- Calculator display section -->
+    <section class="calculator-display-section" aria-label="Calculation display">
+
+      <!-- Current calculation area -->
+      <div class="display-current-wrapper">
+        <p class="display-label">Current Calculation</p>
+        <div class="display-current" id="current-calculation">0</div>
+      </div>
+
+      <!-- Final result area -->
+      <div class="display-result-wrapper">
+        <p class="display-label">Final Result</p>
+        <div class="display-result" id="final-result">0</div>
+      </div>
+    </section>
+
+    <!-- Calculator workspace section -->
+    <section class="calculator-workspace" aria-label="Calculator keyboard and tools">
+
+      <!-- Left sidebar for conversion categories -->
+      <aside class="calculator-sidebar" aria-label="Conversion categories">
+
+        <!-- Currency -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button currency-button" id="currency-button">
+            <span class="sidebar-icon" aria-hidden="true">💱</span>
+            <span class="sidebar-text">Currency</span>
+          </button>
+          <div class="sidebar-dropdown currency-dropdown" id="currency-dropdown">
+            <!-- Currency options will go here -->
+          </div>
+        </div>
+
+        <!-- Volume -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button volume-button" id="volume-button">
+            <span class="sidebar-icon" aria-hidden="true">🧪</span>
+            <span class="sidebar-text">Volume</span>
+          </button>
+          <div class="sidebar-dropdown volume-dropdown" id="volume-dropdown">
+            <!-- Volume options will go here -->
+          </div>
+        </div>
+
+        <!-- Length -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button length-button" id="length-button">
+            <span class="sidebar-icon" aria-hidden="true">📏</span>
+            <span class="sidebar-text">Length</span>
+          </button>
+          <div class="sidebar-dropdown length-dropdown" id="length-dropdown">
+            <!-- Length options will go here -->
+          </div>
+        </div>
+
+        <!-- Weight -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button weight-button" id="weight-button">
+            <span class="sidebar-icon" aria-hidden="true">⚖️</span>
+            <span class="sidebar-text">Weight</span>
+          </button>
+          <div class="sidebar-dropdown weight-dropdown" id="weight-dropdown">
+            <!-- Weight options will go here -->
+          </div>
+        </div>
+
+        <!-- Temperature -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button temperature-button" id="temperature-button">
+            <span class="sidebar-icon" aria-hidden="true">🌡️</span>
+            <span class="sidebar-text">Temperature</span>
+          </button>
+          <div class="sidebar-dropdown temperature-dropdown" id="temperature-dropdown">
+            <!-- Temperature options will go here -->
+          </div>
+        </div>
+
+        <!-- Energy -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button energy-button" id="energy-button">
+            <span class="sidebar-icon" aria-hidden="true">⚡</span>
+            <span class="sidebar-text">Energy</span>
+          </button>
+          <div class="sidebar-dropdown energy-dropdown" id="energy-dropdown">
+            <!-- Energy options will go here -->
+          </div>
+        </div>
+
+        <!-- Area -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button area-button" id="area-button">
+            <span class="sidebar-icon" aria-hidden="true">⬛</span>
+            <span class="sidebar-text">Area</span>
+          </button>
+          <div class="sidebar-dropdown area-dropdown" id="area-dropdown">
+            <!-- Area options will go here -->
+          </div>
+        </div>
+
+        <!-- Speed -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button speed-button" id="speed-button">
+            <span class="sidebar-icon" aria-hidden="true">🏎️</span>
+            <span class="sidebar-text">Speed</span>
+          </button>
+          <div class="sidebar-dropdown speed-dropdown" id="speed-dropdown">
+            <!-- Speed options will go here -->
+          </div>
+        </div>
+
+        <!-- Time -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button time-button" id="time-button">
+            <span class="sidebar-icon" aria-hidden="true">⏰</span>
+            <span class="sidebar-text">Time</span>
+          </button>
+          <div class="sidebar-dropdown time-dropdown" id="time-dropdown">
+            <!-- Time options will go here -->
+          </div>
+        </div>
+
+        <!-- Power -->
+        <div class="sidebar-item">
+          <button type="button" class="sidebar-button power-button" id="power-button">
+            <span class="sidebar-icon" aria-hidden="true">🔋</span>
+            <span class="sidebar-text">Power</span>
+          </button>
+          <div class="sidebar-dropdown power-dropdown" id="power-dropdown">
+            <!-- Power options will go here -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right section: calculator keyboard -->
+      <section class="calculator-keyboard-section" aria-label="Calculator keyboard">
+        <div class="calculator-keyboard">
+
+          <!-- Row 1 -->
+          <div class="keyboard-row">
+            <button type="button" class="key function-key">C</button>
+            <button type="button" class="key function-key">%</button>
+            <button type="button" class="key function-key">⌫</button>
+            <button type="button" class="key operator-key">÷</button>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="keyboard-row">
+            <button type="button" class="key number-key">7</button>
+            <button type="button" class="key number-key">8</button>
+            <button type="button" class="key number-key">9</button>
+            <button type="button" class="key operator-key">×</button>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="keyboard-row">
+            <button type="button" class="key number-key">4</button>
+            <button type="button" class="key number-key">5</button>
+            <button type="button" class="key number-key">6</button>
+            <button type="button" class="key operator-key">−</button>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="keyboard-row">
+            <button type="button" class="key number-key">1</button>
+            <button type="button" class="key number-key">2</button>
+            <button type="button" class="key number-key">3</button>
+            <button type="button" class="key operator-key">+</button>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="keyboard-row">
+            <button type="button" class="key function-key">±</button>
+            <button type="button" class="key number-key">0</button>
+            <button type="button" class="key function-key">.</button>
+            <button type="button" class="key equals-key">=</button>
+          </div>
+
+          <!-- Row 6 -->
+          <div class="keyboard-row">
+            <button type="button" class="key extra-key">Ans</button>
+            <button type="button" class="key extra-key">MC</button>
+            <button type="button" class="key extra-key">MR</button>
+            <button type="button" class="key extra-key">M+</button>
+          </div>
+
+        </div>
+      </section>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+/* 
+   Calculator Header
+   */
+.calculator-header {
+  width: 100%;
+  background: #1f2937;
+  color: #ffffff;
+}
+
+/* Both header rows share the same background color */
+.header-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #1f2937;
+}
+
+/* First row: logo + title */
+.header-row-top {
+  justify-content: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calculator-logo {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.calculator-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+/* Second row: actions */
+.header-row-bottom {
+  justify-content: flex-start;
+}
+
+.action-list {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.action-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease, cursor 0.2s ease;
+  cursor: pointer;
+}
+
+/* Hover only for Delete, History, Settings */
+.action-item:hover {
+  background: #374151;
+  cursor: pointer;
+}
+
+.action-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.action-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .header-row {
+    padding: 10px 12px;
+  }
+
+  .calculator-title {
+    font-size: 18px;
+  }
+
+  .action-list {
+    gap: 10px;
+  }
+
+  .action-item {
+    padding: 7px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-row {
+    padding: 8px 10px;
+  }
+
+  .brand-container {
+    gap: 8px;
+  }
+
+  .action-list {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================
+   Calculator Main Content
+   ========================= */
+.calculator-main {
+  width: 100%;
+  background: #f5f7fb;
+  padding: 18px;
+}
+
+/* Top display section */
+.calculator-display-section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+}
+
+.display-current-wrapper,
+.display-result-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.display-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.display-current,
+.display-result {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid #d1d9e6;
+  border-radius: 8px;
+  background: #f9fafc;
+  color: #111827;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow-x: auto;
+}
+
+/* Bottom workspace */
+.calculator-workspace {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+}
+
+/* Sidebar */
+.calculator-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+}
+
+.sidebar-item {
+  position: relative;
+}
+
+.sidebar-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d1d9e6;
+  border-radius: 8px;
+  background: #f9fafc;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-button:hover {
+  background: #eef4ff;
+  border-color: #9bb8ff;
+  transform: translateX(2px);
+}
+
+.sidebar-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.sidebar-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Colorful icons */
+.currency-button .sidebar-icon { color: #2563eb; }
+.volume-button .sidebar-icon { color: #f97316; }
+.length-button .sidebar-icon { color: #10b981; }
+.weight-button .sidebar-icon { color: #8b5cf6; }
+.temperature-button .sidebar-icon { color: #ef4444; }
+.energy-button .sidebar-icon { color: #eab308; }
+.area-button .sidebar-icon { color: #14b8a6; }
+.speed-button .sidebar-icon { color: #06b6d4; }
+.time-button .sidebar-icon { color: #ec4899; }
+.power-button .sidebar-icon { color: #6366f1; }
+
+.sidebar-dropdown {
+  display: none;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* Show dropdown on hover */
+.sidebar-item:hover .sidebar-dropdown {
+  display: block;
+}
+
+/* Keyboard section */
+.calculator-keyboard-section {
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+}
+
+.calculator-keyboard {
+  display: grid;
+  grid-template-rows: repeat(6, auto);
+  gap: 12px;
+}
+
+.keyboard-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key {
+  min-height: 54px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f8fafc;
+  color: #111827;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.key:hover {
+  background: #e8eef8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.operator-key {
+  background: #dbeafe;
+}
+
+.operator-key:hover {
+  background: #bfdbfe;
+}
+
+.equals-key {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.equals-key:hover {
+  background: #1d4ed8;
+}
+
+.function-key,
+.extra-key {
+  background: #f1f5f9;
+}
+
+/* Responsive layout */
+@media (max-width: 992px) {
+  .calculator-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-sidebar {
+    order: 2;
+  }
+
+  .calculator-keyboard-section {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .calculator-main {
+    padding: 12px;
+  }
+
+  .calculator-display-section,
+  .calculator-sidebar,
+  .calculator-keyboard-section {
+    border-radius: 10px;
+  }
+
+  .keyboard-row {
+    gap: 10px;
+  }
+
+  .calculator-keyboard {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .display-current,
+  .display-result {
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .key {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .keyboard-row {
+    gap: 8px;
+  }
+
+  .calculator-keyboard {
+    gap: 8px;
+  }
+}
+
+
+
+
+
+
